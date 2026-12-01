@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ranking Virada de Chaves da Marins</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: festivo e direto, placar de campanha de vendas.
+   IDEA: um chaveiro — cada posição do pódio é uma chave com o número de chaves que vale.
+   PICTURE: faixa de 6 chaves (top 6) com selo de chaves, a 1ª maior.
+   COLOUR and TYPE: laranja Marins dominante, azul-marinho profundo de apoio, dourado como acento; Sora + IBM Plex Sans.
+   LAYOUT: faixa de título com contagem regressiva, pódio de chaves, depois lista completa. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff8f1,#140d08);--surface:light-dark(#ffffff,#21160e);--surface2:light-dark(#fff0e2,#2b1c11);
+  --ink:light-dark(#1d1209,#fbefe3);--ink2:light-dark(#6b5444,#cdb6a3);--ink3:light-dark(#9a8070,#94806f);
+  --brand:#f26a1b;--brand-deep:light-dark(#c94d08,#ff8a45);--navy:#13213f;
+  --gold:light-dark(#a87412,#f0c24b);--gold-bg:light-dark(#fff3d1,#3a2b08);
+  --up:light-dark(#178a4a,#45cf83);--down:light-dark(#c62f2f,#ff6b6b);
+  --line:light-dark(rgba(60,30,10,.12),rgba(255,230,200,.12));
+  --shadow:0 1px 2px rgba(40,20,5,.07),0 10px 28px -14px rgba(40,20,5,.28)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Sora,system-ui,sans-serif;margin:0;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+.hero{background:var(--brand);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px) clamp(70px,9vw,110px);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-80px;width:340px;height:340px;border-radius:50%;border:38px solid rgba(255,255,255,.12)}
+.wrap{max-width:1120px;margin:0 auto;position:relative;z-index:1}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.brand{font-family:Sora;font-weight:700;font-size:14px}
+.logo{display:inline-flex;background:#fff;border-radius:10px;padding:6px 10px;box-shadow:0 4px 14px -6px rgba(0,0,0,.3)}.logo img{display:block;height:30px;width:auto}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;font-weight:800;margin-top:10px}
+.sub{margin:10px 0 0;font-size:16px;opacity:.95;max-width:60ch}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:7px 13px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.pill i{width:8px;height:8px;border-radius:50%;background:#fff;animation:p 1.6s ease-in-out infinite}
+@keyframes p{50%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){.pill i{animation:none}}
+.meta{display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:22px;font-size:14px}
+.meta b{font-family:Sora;font-size:17px;display:block}
+.main{max-width:1120px;margin:-64px auto 0;padding:0 max(5vw,16px) 56px;position:relative;z-index:2}
+.podium{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.key{background:var(--surface);border-radius:18px;box-shadow:var(--shadow);padding:16px 14px 14px;display:flex;flex-direction:column;gap:10px;border:1px solid var(--line)}
+.key.p1{background:var(--navy);color:#fff;border-color:transparent}
+.key-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pos{font-family:Sora;font-weight:800;font-size:22px}
+.key svg{width:100%;height:46px;display:block}
+.key .nm{font-weight:600;font-size:15px;line-height:1.25;min-height:2.5em}
+.badge{display:inline-flex;align-items:center;gap:6px;background:var(--gold-bg);color:var(--gold);font-weight:700;font-size:13px;border-radius:99px;padding:5px 10px;white-space:nowrap;align-self:flex-start}
+.p1 .badge{background:#f0c24b;color:#2a1c00}
+.mv{font-size:12.5px;font-weight:600;white-space:nowrap}
+.mv.up{color:var(--up)}.mv.down{color:var(--down)}.mv.eq{color:var(--ink3)}
+.p1 .mv.up{color:#7ef0ad}.p1 .mv.down{color:#ff9c9c}.p1 .mv.eq{color:#b9c3d8}
+.board{margin-top:22px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:20px clamp(14px,3vw,26px)}
+.bh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.bh h2{font-size:20px}
+.bh span{font-size:13px;color:var(--ink3)}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.rk{width:34px;height:34px;border-radius:10px;background:var(--surface2);color:var(--ink2);display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:14px}
+.row .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{margin-top:18px;font-size:13.5px;color:var(--ink2);background:var(--surface2);border-radius:14px;padding:14px 16px}
+.note b{color:var(--ink)}
+footer{margin-top:22px;font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:980px){.podium{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.list{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.podium{grid-template-columns:repeat(2,minmax(0,1fr))}.key .nm{font-size:14px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="logo"><img src="../logo.png" alt="Marins Benefícios"></span></div>
+    <span class="pill"><i></i>Atualiza de segunda a sexta</span>
+  </div>
+  <h1>Virada de Chaves da Marins</h1>
+  <p class="sub">Ranking geral de corretores(as) em vendas PME e PF. Os 6 primeiros no fim da campanha levam as chaves.</p>
+  <div class="meta">
+    <div>Período<b class="num" id="periodo">09/10 → 16/12/2026</b></div>
+    <div>Faltam<b class="num" id="faltam">—</b></div>
+    <div>Última atualização<b class="num" id="upd">—</b></div>
+  </div>
+</div></header>
+<main class="main">
+  <section class="podium" id="podium" aria-label="Seis primeiros colocados"></section>
+  <section class="board">
+    <div class="bh"><h2>Ranking geral</h2><span id="qtd"></span></div>
+    <div class="list" id="list"></div>
+  </section>
+  <div class="note"><b>Como funciona:</b> o ranking soma as vendas de saúde PME (PJ) e PF lançadas no Painel Comercial Marins com data de adesão entre 09/10/2026 e 16/12/2026. Supervisores não entram na disputa. As setas mostram o movimento em relação ao fechamento do dia anterior. Os valores não são exibidos.</div>
+  <footer><span>Marins Benefícios</span><span>Fonte: Painel Comercial Marins</span></footer>
+</main>
+<script>
+window.__RANKING_DATA__ = {"periodoInicio": "2026-10-09", "periodoFim": "2026-12-16", "atualizadoEm": "2026-12-01T17:30:00-03:00", "corretores": [{"nome": "ADRIANA RAPOSO", "prevRank": 1}, {"nome": "LEONARDO JOSE", "prevRank": 2}, {"nome": "MAURO", "prevRank": 3}, {"nome": "VIVIANE", "prevRank": 4}, {"nome": "LEANDRO MELO", "prevRank": 5}, {"nome": "ANA CRISTINE", "prevRank": 6}, {"nome": "CAROL SALGADO", "prevRank": 8}, {"nome": "SAMANTHA MAIA", "prevRank": 13}, {"nome": "BIANCA CARVALHO", "prevRank": 7}, {"nome": "CATIA", "prevRank": 9}, {"nome": "GUARACIARA", "prevRank": 10}, {"nome": "ELAINE MELO", "prevRank": 11}, {"nome": "LUCIANA VENANCIO", "prevRank": 12}, {"nome": "RODRIGO DUTRA", "prevRank": 14}, {"nome": "VANIA", "prevRank": 15}, {"nome": "SHEYLA", "prevRank": 16}, {"nome": "EVERARDO", "prevRank": 17}, {"nome": "ELEN BEATRIZ", "prevRank": 18}, {"nome": "ALEXANDRE MIZRAHI", "prevRank": 19}, {"nome": "CHRISNA", "prevRank": 20}, {"nome": "WERNECK", "prevRank": 21}, {"nome": "ANA CAROLINE DA SILVA MARINS", "prevRank": 22}, {"nome": "ALINE BRITO", "prevRank": 23}, {"nome": "VINICIUS ARAUJO", "prevRank": 24}, {"nome": "PATRICIA CARDOSO", "prevRank": 25}, {"nome": "CRISTIAN", "prevRank": 26}, {"nome": "EUNICE", "prevRank": 27}, {"nome": "RODRIGO"}, {"nome": "JAQUELINE LIMA", "prevRank": 28}, {"nome": "DAYANE RIBEIRO", "prevRank": 29}, {"nome": "KELLY SOEIRO", "prevRank": 30}, {"nome": "CASSANDRA MACIEL", "prevRank": 31}, {"nome": "RACHEL RITTER", "prevRank": 32}, {"nome": "JULIANA COSTA", "prevRank": 33}, {"nome": "JULIANA ALINE", "prevRank": 34}, {"nome": "RAQUEL ALBUQUERQUE", "prevRank": 35}, {"nome": "DAYANE LIMA", "prevRank": 36}, {"nome": "SHAYANE", "prevRank": 37}, {"nome": "IZAURA", "prevRank": 38}, {"nome": "RUAN COSME", "prevRank": 39}, {"nome": "ROSANE", "prevRank": 40}, {"nome": "ANA CAROLINA", "prevRank": 41}, {"nome": "RENATA LOPES", "prevRank": 42}, {"nome": "BRUNA CALHEIROS", "prevRank": 43}, {"nome": "KELLY MARINHO", "prevRank": 44}]};
+</script>
+<script>
+{
+const D=window.__RANKING_DATA__||{};
+const CH=[14,12,10,7,5,2];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nome=s=>String(s||"").toLowerCase().replace(/(^|\s|\()(\S)/g,(m,a,b)=>a+b.toUpperCase());
+const mv=(r,i)=>{const now=i+1;if(r.prevRank==null)return'<span class="mv up" title="Entrou no ranking">▲ novo</span>';const d=r.prevRank-now;if(d>0)return`<span class="mv up" title="Subiu ${d}">▲ ${d}</span>`;if(d<0)return`<span class="mv down" title="Desceu ${-d}">▼ ${-d}</span>`;return'<span class="mv eq" title="Manteve a posição">·</span>'};
+const keySvg=(c)=>`<svg viewBox="0 0 120 46" aria-hidden="true"><circle cx="23" cy="23" r="17" fill="none" stroke="${c}" stroke-width="8"/><rect x="38" y="19" width="76" height="8" rx="3" fill="${c}"/><rect x="88" y="27" width="8" height="12" rx="2" fill="${c}"/><rect x="102" y="27" width="8" height="9" rx="2" fill="${c}"/></svg>`;
+const rows=D.corretores||[];
+const top=rows.slice(0,6);
+document.getElementById("podium").innerHTML=top.length?top.map((r,i)=>`<article class="key ${i===0?'p1':''}">
+  <div class="key-top"><span class="pos">${i+1}º</span>${mv(r,i)}</div>
+  ${keySvg(i===0?'#f0c24b':'var(--brand)')}
+  <div class="nm">${esc(nome(r.nome))}</div>
+  <span class="badge">🔑 ${CH[i]} chaves</span>
+</article>`).join(""):'<p>Nenhuma venda registrada ainda.</p>';
+const rest=rows.slice(6);
+document.getElementById("list").innerHTML=rest.map((r,j)=>{const i=j+6;return`<div class="row"><span class="rk num">${i+1}</span><span class="nm">${esc(nome(r.nome))}</span>${mv(r,i)}</div>`}).join("");
+document.getElementById("qtd").textContent=rows.length+" corretores(as) na disputa";
+const f=s=>{const [y,m,d]=s.split("-");return`${d}/${m}`};
+if(D.periodoInicio&&D.periodoFim)document.getElementById("periodo").textContent=`${f(D.periodoInicio)} → ${f(D.periodoFim)}/${D.periodoFim.slice(0,4)}`;
+if(D.atualizadoEm){const u=new Date(D.atualizadoEm);if(!isNaN(u))document.getElementById("upd").textContent=u.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})}
+if(D.periodoFim){const fim=new Date(D.periodoFim+"T23:59:59-03:00");const dias=Math.ceil((fim-new Date())/864e5);document.getElementById("faltam").textContent=dias>1?dias+" dias":dias===1?"1 dia":"Encerrada"}
+}
+</script>
+</body>
+</html>

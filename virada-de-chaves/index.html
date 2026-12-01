@@ -71,16 +71,20 @@ h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;text-wrap:balance}
 .mv{font-size:12.5px;font-weight:600;white-space:nowrap}
 .mv.up{color:var(--up)}.mv.down{color:var(--down)}.mv.eq{color:var(--ink3)}
 .p1 .mv.up{color:#7ef0ad}.p1 .mv.down{color:#ff9c9c}.p1 .mv.eq{color:#b9c3d8}
-.board{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:8px clamp(14px,3vw,26px) 14px}
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
-.row{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.rk{width:34px;height:34px;border-radius:10px;background:var(--surface2);color:var(--ink2);display:grid;place-items:center;font-family:Sora;font-weight:700;font-size:14px}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:clamp(14px,2.5vw,22px) clamp(14px,2.5vw,22px) 6px}
+.tier{font-family:Sora;font-weight:700;font-size:13.5px;color:var(--ink2);margin:4px 2px 10px;display:flex;align-items:center;gap:10px}
+.tier::after{content:"";flex:1;height:1px;background:var(--line)}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:8px 14px 8px 8px;border-radius:14px;background:var(--surface2);border:1px solid transparent}
+.row.hot{background:linear-gradient(90deg,rgba(242,106,27,.16),transparent 75%),var(--surface);border-color:rgba(242,106,27,.4)}
+.rk{min-width:46px;height:42px;padding:0 6px;border-radius:11px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:Sora;font-weight:800;font-size:17px}
+.row.hot .rk{background:var(--brand)}
 .row .nm{font-weight:600;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .note{margin-top:18px;font-size:13.5px;color:var(--ink2);background:var(--surface2);border-radius:14px;padding:14px 16px}
 .note b{color:var(--ink)}
 footer{margin-top:26px;font-size:13px;color:var(--ink3);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 footer img{height:52px;width:auto;border-radius:8px;background:#fff;padding:4px 8px}
-@media(max-width:980px){.podium{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:980px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.podium{grid-template-columns:repeat(3,minmax(0,1fr))}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.list{grid-template-columns:minmax(0,1fr)}.prize{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.top{grid-template-columns:minmax(0,1fr)}.logo{width:170px}}
 @media(max-width:480px){.podium{grid-template-columns:repeat(2,minmax(0,1fr))}.rules{grid-template-columns:minmax(0,1fr)}.key .nm{font-size:14px}}
@@ -116,8 +120,8 @@ footer img{height:52px;width:auto;border-radius:8px;background:#fff;padding:4px 
   </section>
   <div class="sec"><h2>Os 6 do Viradão hoje</h2><span>Posição atual · chaves de cada colocação</span></div>
   <section class="podium" id="podium" aria-label="Seis primeiros colocados"></section>
-  <div class="sec"><h2>Ranking geral</h2><span id="qtd"></span></div>
-  <section class="board"><div class="list" id="list"></div></section>
+  <div class="sec"><h2>Top 30</h2><span id="qtd"></span></div>
+  <section class="board" id="board"></section>
   <div class="note"><b>Como funciona:</b> o ranking soma as vendas de saúde PME (PJ) e PF lançadas no Painel Comercial Marins com data de adesão entre 24/09/2026 e 16/12/2026. Supervisores não entram na disputa. As setas mostram o movimento em relação ao fechamento do dia anterior. Os valores das vendas não são exibidos.</div>
   <footer><img src="data:image/jpeg;base64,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" alt="Marins Benefícios"><span>Fonte: Painel Comercial Marins</span></footer>
 </main>
@@ -139,8 +143,9 @@ document.getElementById("podium").innerHTML=rows.length?rows.slice(0,6).map((r,i
   <div class="nm">${esc(nome(r.nome))}</div>
   <span class="badge">🔑 ${CH[i]} chaves</span>
 </article>`).join(""):'<p>Nenhuma venda registrada ainda.</p>';
-document.getElementById("list").innerHTML=rows.slice(6).map((r,j)=>{const i=j+6;return`<div class="row"><span class="rk num">${i+1}</span><span class="nm">${esc(nome(r.nome))}</span>${mv(r,i)}</div>`}).join("");
-document.getElementById("qtd").textContent=rows.length+" corretores(as) na disputa";
+const grp=(a,b,t,h)=>{const s=rows.slice(a,b);return s.length?`<div class="tier">${t}</div><div class="list">${s.map((r,j)=>{const i=a+j;return`<div class="row${h?' hot':''}"><span class="rk num">${i+1}º</span><span class="nm">${esc(nome(r.nome))}</span>${mv(r,i)}</div>`}).join("")}</div>`:""};
+document.getElementById("board").innerHTML=grp(6,12,"Na cola do Viradão · 7º ao 12º",true)+grp(12,20,"13º ao 20º",false)+grp(20,30,"21º ao 30º",false);
+document.getElementById("qtd").textContent="Top 30 de "+rows.length+" corretores(as) na disputa";
 const f=s=>{const p=s.split("-");return`${p[2]}/${p[1]}`};
 if(D.periodoInicio&&D.periodoFim)document.getElementById("periodo").textContent=`${f(D.periodoInicio)} → ${f(D.periodoFim)}`;
 if(D.atualizadoEm){const u=new Date(D.atualizadoEm);if(!isNaN(u))document.getElementById("upd").textContent=u.toLocaleString("pt-BR",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit",timeZone:"America/Sao_Paulo"})}
